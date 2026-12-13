@@ -1,0 +1,13 @@
+run first redundancy_analysis produces files in 6.redundancy
+run second featur_ablation produces files in 6.redundancy
+run third cumulative_ablation produces files in 6.redundancy
+--------------
+results
+We successfully reduced the detector from 17 to 9 features without worsening F1, FPR or FNR relative to the original baseline in any of the 18 configurations.
+
+----------
+
+three candidates for the measurement operation analysis:
+- D: Highest detection performance.
+- E: Greatest feature reduction and potential memory savings.
+- R4: Alternative that retains all DNS-specific features.

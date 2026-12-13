@@ -1,0 +1,42 @@
+{
+  "mode": "both",
+  "epoch_lengths_seconds": [
+    0.5,
+    1.0,
+    5.0
+  ],
+  "hash_seed": 42,
+  "count_min_sketch": {
+    "width": 2048,
+    "depth": 4,
+    "counter_type": "uint64",
+    "dimensions": [
+      "source_ip",
+      "destination_ip",
+      "udp_source_port",
+      "udp_destination_port"
+    ]
+  },
+  "space_saving": {
+    "capacity_per_dimension": 128
+  },
+  "hyperloglog": {
+    "precision": 12,
+    "registers_per_instance": 4096,
+    "instances": [
+      "source_ip",
+      "destination_ip",
+      "udp_source_port",
+      "udp_destination_port",
+      "port53_source_ip"
+    ],
+    "approx_relative_standard_error": 0.01625
+  },
+  "entropy_estimator": "Candidate-based approximation: CMS estimates are queried for Space-Saving candidates; residual packet mass is spread uniformly across HLL-estimated unseen keys. Validate against exact entropy in both mode.",
+  "fixed_array_memory_estimate_bytes": {
+    "count_min_arrays": 262144,
+    "hyperloglog_registers": 20480,
+    "total_excluding_space_saving_python_object_overhead": 282624
+  },
+  "important": "Use identical width, depth, top-k, HLL precision and seed for all captures being compared."
+}

@@ -1,0 +1,84 @@
+{
+  "status": "complete",
+  "calibration": "C:\\Users\\kwsta\\Downloads\\project\\2.benign traffic 10gb\\features\\partition_00000_20170703135558",
+  "development": "C:\\Users\\kwsta\\Downloads\\project\\1.5_cic2019_split_sel_dev_test\\development",
+  "benign_evaluation": [
+    "C:\\Users\\kwsta\\Downloads\\project\\2.benign traffic 10gb\\features\\partition_00048_20170703203558"
+  ],
+  "benign_selection": "explicit",
+  "primary_label": "label_10",
+  "sensitivity_labels": [
+    "label_25",
+    "label_50"
+  ],
+  "m_values": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "tie_break": "highest F1, lowest FPR, smallest m",
+  "features": [
+    "udp_byte_rate",
+    "sport53_pkts",
+    "avg_bytes_per_pkt",
+    "hist_dist",
+    "distinct_src",
+    "dst_entropy",
+    "pkt_rate",
+    "frag_share",
+    "sport53_bytes",
+    "large_pkts",
+    "udp_share",
+    "port53_share_udp",
+    "src_entropy",
+    "sport_entropy",
+    "dport_entropy",
+    "top_src_share",
+    "distinct_src_port53"
+  ],
+  "sketch_columns": {
+    "distinct_src": "distinct_src_hll",
+    "dst_entropy": "dst_entropy_sketch",
+    "src_entropy": "src_entropy_sketch",
+    "sport_entropy": "sport_entropy_sketch",
+    "dport_entropy": "dport_entropy_sketch",
+    "top_src_share": "top_src_share_sketch",
+    "distinct_src_port53": "distinct_src_port53_hll"
+  },
+  "sizes": [
+    0.5,
+    1,
+    5
+  ],
+  "modes": [
+    "exact",
+    "sketch"
+  ],
+  "parameters": {
+    "percentile_lower": 1,
+    "percentile_upper": 99,
+    "ewma_alpha": 0.1,
+    "ewma_k": 3.0,
+    "cusum_kappa": 0.5,
+    "cusum_h": 5.0
+  },
+  "state_policy": "reset at each separate capture; retain chronological unknown epochs in detector state",
+  "metrics_policy": "exclude -1 only when scoring; undefined ratios are blank",
+  "pooling": "micro-averaged confusion counts across development and benign evaluation epochs",
+  "configurations": 18,
+  "m_trials": 306
+}

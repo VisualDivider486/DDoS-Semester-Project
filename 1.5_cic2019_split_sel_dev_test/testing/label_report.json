@@ -1,0 +1,111 @@
+{
+  "offset_hours_added_to_csv": 4,
+  "fragment_window_ms": 10,
+  "fragment_policy": "Prior compatible first UDP fragment(s); all candidates must agree; no forward lookup.",
+  "timestamp_policy": "Inclusive flow interval; exact microseconds; bidirectional five-tuple.",
+  "start_epoch": 1543677290.0,
+  "end_epoch_exclusive": 1543677760.0,
+  "pcap_files": [
+    "SAT-01-12-2018_0356.pcap",
+    "SAT-01-12-2018_0357.pcap",
+    "SAT-01-12-2018_0358.pcap",
+    "SAT-01-12-2018_0359.pcap",
+    "SAT-01-12-2018_0360.pcap",
+    "SAT-01-12-2018_0361.pcap",
+    "SAT-01-12-2018_0362.pcap",
+    "SAT-01-12-2018_0363.pcap",
+    "SAT-01-12-2018_0364.pcap",
+    "SAT-01-12-2018_0365.pcap",
+    "SAT-01-12-2018_0366.pcap",
+    "SAT-01-12-2018_0367.pcap",
+    "SAT-01-12-2018_0368.pcap",
+    "SAT-01-12-2018_0369.pcap",
+    "SAT-01-12-2018_0370.pcap",
+    "SAT-01-12-2018_0371.pcap",
+    "SAT-01-12-2018_0372.pcap",
+    "SAT-01-12-2018_0373.pcap",
+    "SAT-01-12-2018_0374.pcap",
+    "SAT-01-12-2018_0375.pcap",
+    "SAT-01-12-2018_0376.pcap",
+    "SAT-01-12-2018_0377.pcap",
+    "SAT-01-12-2018_0378.pcap"
+  ],
+  "flow_index": {
+    "csv_rows": 5074413,
+    "retained_flows": 616654,
+    "retained_DRDOS_DNS": 615832,
+    "retained_BENIGN": 822,
+    "indexed_keys": 578332,
+    "csv_min_start_us": 1543675899813448,
+    "csv_max_end_us": 1543677760254721
+  },
+  "packet_counts": {
+    "direct_attack": 1234163,
+    "direct_benign": 36626,
+    "fragment_attack": 2192937,
+    "fragment_benign": 0,
+    "unmatched": 2439,
+    "ambiguous": 0
+  },
+  "total_packets": 3466165,
+  "matched_fraction": 0.9992963404800406,
+  "direct_matched_fraction": 0.36662680512901147,
+  "packet_counts_match_features": true,
+  "fragment_diagnostics_including_warmup": {
+    "fragment_no_compatible_first": 8,
+    "fragment_multiple_candidates": 2183423
+  },
+  "label_counts": {
+    "0.5s": {
+      "10": {
+        "1": 391,
+        "-1": 435,
+        "0": 114
+      },
+      "25": {
+        "1": 379,
+        "-1": 401,
+        "0": 160
+      },
+      "50": {
+        "1": 345,
+        "-1": 398,
+        "0": 197
+      }
+    },
+    "1s": {
+      "10": {
+        "1": 249,
+        "-1": 178,
+        "0": 43
+      },
+      "25": {
+        "1": 225,
+        "-1": 168,
+        "0": 77
+      },
+      "50": {
+        "1": 191,
+        "-1": 162,
+        "0": 117
+      }
+    },
+    "5s": {
+      "10": {
+        "1": 68,
+        "0": 7,
+        "-1": 19
+      },
+      "25": {
+        "1": 55,
+        "0": 12,
+        "-1": 27
+      },
+      "50": {
+        "1": 38,
+        "-1": 18,
+        "0": 38
+      }
+    }
+  }
+}

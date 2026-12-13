@@ -1,0 +1,1 @@
+Because DDoS attacks are high-volume floods, a true attack epoch will quickly overwhelm benign traffic and cross the 50% threshold, making Majority both realistic and fair across model types.

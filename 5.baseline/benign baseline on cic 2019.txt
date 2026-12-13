@@ -1,0 +1,4 @@
+python baseline_full_v2.py --benign-eval "C:\Users\kwsta\Downloads\project\2.benign traffic 10gb\features\partition_00048_20170703203558"
+
+because cic-2019 has virtually no benign part we are evaluating it on some benign part of the ks distance
+the second closest to the first partition with the closest distance

@@ -1,0 +1,37 @@
+Baseline I'd suggest. Build it from three simple statistical detectors on your epoch features, all calibrated on benign training epochs only:
+
+Percentile threshold: flag a feature above its 99th benign percentile. Simplest, and the main baseline.
+EWMA adaptive threshold: mean + k·σ over a sliding benign window. It is the version to compare against.
+CUSUM on the shift of a feature (for example UDP byte rate), which suits sustained attacks. It is also the classic choice for the SYN flood later.
+
+Combine the features by voting (alarm if at least m of the n selected features exceed their thresholds). Then ablation is trivial: remove a feature from the vote and re-run. Use UDP byte rate, fragment share, average packet size and destination-port entropy for DNS.
+
+For citations, you'd still need literature for the detectors themselves (entropy-based detection and CUSUM). UnivMon's reference list points to some, such as Lall et al. on entropy estimation. I can search for those next if you'd like.
+
+ok list the citations that use any of these 3 to keep it for later
+
+I found these in a quick search. I only read the abstracts and excerpts, so check each paper before you cite it. Authors, volume and pages are missing wherever the excerpt didn't show them.
+
+CUSUM
+
+H. Wang, D. Zhang, K. G. Shin, "Detecting SYN Flooding Attacks," IEEE INFOCOM 2002. It applies non-parametric CUSUM to the SYN–FIN/RST imbalance at leaf routers, which is the classic SYN-flood baseline. https://rtcl.eecs.umich.edu/rtclweb/assets/publications/2002/wang2002detecting.pdf
+H. Wang, D. Zhang, K. G. Shin, "SYN-dog: Sniffing SYN Flooding Sources," ICDCS 2002. This uses the same CUSUM idea on SYN versus SYN/ACK counts, which maps onto your SYN/ACK ratio feature. https://rtcl.eecs.umich.edu/rtclweb/assets/publications/2002/wang2002sniffingsyn.pdf
+
+EWMA adaptive threshold
+3. "Tracking Normalized Network Traffic Entropy to Detect DDoS Attacks in P4," arXiv 2104.05117. It uses an EWMA adaptive threshold on normalized entropy in a programmable switch, so it is the closest to your lightweight, in-network setting. https://arxiv.org/pdf/2104.05117
+4. "When Time Meets Space: Entropy Integration and Dynamic Threshold for Adaptive DDoS Detection in SDN," arXiv 2608.15642. It compares EWMA against CUSUM, Chebyshev and Holt-Winters thresholds using recall, F1 and FPR, which is useful for choosing between your three baselines. It is a recent preprint, so verify it. https://arxiv.org/pdf/2608.15642
+5. S. B. I. Shah, M. Anbar, A. Al-Ani, A. K. Al-Ani, "Hybridizing Entropy Based Mechanism with Adaptive Threshold Algorithm to Detect RA Flooding Attack in IPv6 Networks." It is less relevant because it targets IPv6 router advertisements, but it is another EWMA-plus-entropy example, and the excerpt also mentions evasion.
+
+Fixed thresholds calibrated offline
+6. K. Singh, K. S. Dhindsa, B. Bhushan, "Threshold-based distributed DDoS attack detection in ISP networks," Turkish Journal of Electrical Engineering & Computer Sciences, vol. 26, no. 4. It compares packet rate and entropy against thresholds set offline from sample traffic. https://aj.tubitak.gov.tr/elektrik/issues/elk-18-26-4/elk-26-4-10-1712-3.pdf
+
+Related, for contrast
+7. O. Subasi, J. Manzano, K. Barker, "Denial of Service Attack Detection via Differential Analysis of Generalized Entropy Progressions," arXiv 2109.08758. It removes the threshold altogether and reports better results than threshold methods. It is useful for your limitations section. https://arxiv.org/pdf/2109.08758v2
+
+Gaps
+
+I found no paper that explicitly uses a percentile threshold. The papers that calibrate thresholds from benign data come closest, so describe the percentile as a standard calibration choice and don't cite it as a method.
+A secondary source mentions Conti et al. using CUSUM with an adaptive threshold, but I haven't found the original, so don't cite it from here.
+The thesis survey at arXiv 2004.02876 notes that picking the threshold is the usual weak point of entropy-based detectors, which helps motivate your sensitivity analysis.
+
+I can search for more on DNS amplification detection specifically, since only the SYN side is well covered here.

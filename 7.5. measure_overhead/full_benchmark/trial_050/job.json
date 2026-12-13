@@ -1,0 +1,15 @@
+{
+  "source": "benign",
+  "epoch": 1.0,
+  "mode": "exact",
+  "repeat": 1,
+  "measurement": "reduced",
+  "start": 1499106960,
+  "end": 1499107455,
+  "paths": [
+    "C:\\Users\\kwsta\\Downloads\\project\\2.benign traffic 10gb\\partitions_reordered\\partition_00048_20170703203558.pcap"
+  ],
+  "expected_packets": 64297,
+  "ready": "C:\\Users\\kwsta\\Downloads\\project\\7.5. measure_overhead\\full_benchmark\\trial_050\\ready.txt",
+  "result": "C:\\Users\\kwsta\\Downloads\\project\\7.5. measure_overhead\\full_benchmark\\trial_050\\result.json"
+}

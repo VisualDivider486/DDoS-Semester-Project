@@ -1,0 +1,59 @@
+{
+  "status": "complete",
+  "calibration": "C:\\Users\\kwsta\\Downloads\\project\\2.benign traffic 10gb\\features\\partition_00000_20170703135558",
+  "development": "C:\\Users\\kwsta\\Downloads\\project\\1.5_cic2019_split_sel_dev_test\\development",
+  "benign_evaluation": "C:\\Users\\kwsta\\Downloads\\project\\2.benign traffic 10gb\\features\\partition_00048_20170703203558",
+  "sizes": [
+    0.5,
+    1,
+    5
+  ],
+  "features": [
+    "udp_byte_rate",
+    "sport53_pkts",
+    "avg_bytes_per_pkt",
+    "hist_dist",
+    "distinct_src",
+    "dst_entropy",
+    "pkt_rate",
+    "frag_share",
+    "sport53_bytes",
+    "large_pkts",
+    "udp_share",
+    "port53_share_udp",
+    "src_entropy",
+    "sport_entropy",
+    "dport_entropy",
+    "top_src_share",
+    "distinct_src_port53"
+  ],
+  "modes": [
+    "exact",
+    "sketch"
+  ],
+  "groups": [
+    "benign",
+    "attack",
+    "combined"
+  ],
+  "label": "label_10",
+  "unknown_policy": "exclude label -1",
+  "histogram": "baseline total variation distance from mean calibration histogram",
+  "mi_estimator": "empirical discrete MI in bits, approximate equal-frequency bins; ties preserved",
+  "mi_bins": 5,
+  "binning_scope": "fit separately within each group; relevance uses combined bins",
+  "nmi": "2*I(X;Y)/(H(X)+H(Y)); undefined if both entropies zero",
+  "relevance": "I(X;label) in bits and I(X;label)/H(label)",
+  "constant_policy": "Pearson and Spearman undefined for constant features; NA not zero",
+  "corr_threshold": 0.9,
+  "nmi_threshold": 0.8,
+  "thresholds_policy": "exploratory flags only; no automatic removal",
+  "plots": true,
+  "numpy_version": "2.5.5",
+  "pandas_version": "3.1.1",
+  "matplotlib_version": "3.11.2",
+  "analysis_groups": 18,
+  "pair_rows": 2448,
+  "candidate_rows": 564,
+  "relevance_rows": 102
+}

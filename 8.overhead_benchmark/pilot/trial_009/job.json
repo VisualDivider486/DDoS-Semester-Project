@@ -1,0 +1,18 @@
+{
+  "source": "development",
+  "epoch": 5.0,
+  "mode": "exact",
+  "repeat": 1,
+  "measurement": "full",
+  "start": 1543677110,
+  "end": 1543677120,
+  "paths": [
+    "C:\\Users\\kwsta\\Downloads\\project\\pcaps\\dns_amplification_pcaps\\SAT-01-12-2018_0302.pcap",
+    "C:\\Users\\kwsta\\Downloads\\project\\pcaps\\dns_amplification_pcaps\\SAT-01-12-2018_0303.pcap",
+    "C:\\Users\\kwsta\\Downloads\\project\\pcaps\\dns_amplification_pcaps\\SAT-01-12-2018_0304.pcap",
+    "C:\\Users\\kwsta\\Downloads\\project\\pcaps\\dns_amplification_pcaps\\SAT-01-12-2018_0305.pcap"
+  ],
+  "expected_packets": 464540,
+  "ready": "C:\\Users\\kwsta\\Downloads\\project\\8.overhead_benchmark\\pilot\\trial_009\\ready.txt",
+  "result": "C:\\Users\\kwsta\\Downloads\\project\\8.overhead_benchmark\\pilot\\trial_009\\result.json"
+}

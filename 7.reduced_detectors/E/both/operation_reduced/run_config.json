@@ -1,0 +1,69 @@
+{
+  "status": "complete",
+  "version": "operation_reduced",
+  "candidate": "E",
+  "retained_features": [
+    "udp_byte_rate",
+    "avg_bytes_per_pkt",
+    "hist_dist",
+    "pkt_rate",
+    "frag_share",
+    "large_pkts",
+    "udp_share",
+    "sport_entropy",
+    "dport_entropy"
+  ],
+  "reference": "C:\\Users\\kwsta\\Downloads\\project\\7.reduced_detectors\\cumulative_results.csv",
+  "reference_sha256": "28886296c242d2c2ab12948a63e2f178cd18546a97c9f0203f021272a4f2c8dc",
+  "calibration": "C:\\Users\\kwsta\\Downloads\\project\\2.benign traffic 10gb\\features\\partition_00000_20170703135558",
+  "development": "C:\\Users\\kwsta\\Downloads\\project\\1.5_cic2019_split_sel_dev_test\\development",
+  "benign": "C:\\Users\\kwsta\\Downloads\\project\\2.benign traffic 10gb\\features\\partition_00048_20170703203558",
+  "sizes": [
+    0.5,
+    1.0,
+    5.0
+  ],
+  "modes": [
+    "exact",
+    "sketch"
+  ],
+  "sketch_config": {
+    "cms_width": 2048,
+    "cms_depth": 4,
+    "topk": 128,
+    "hll_precision": 12,
+    "seed": 42
+  },
+  "large_threshold": 512,
+  "fragment_timeout": 30.0,
+  "m_policy": "frozen from cumulative_results.csv",
+  "detector_parameters": {
+    "alpha": 0.1,
+    "k": 3.0,
+    "kappa": 0.5,
+    "h": 5.0,
+    "percentiles": [
+      1,
+      99
+    ]
+  },
+  "input_feature_sha256": {
+    "C:\\Users\\kwsta\\Downloads\\project\\2.benign traffic 10gb\\features\\partition_00000_20170703135558\\features_0.5s.csv": "c3d4db22adc4f54225f9d44786a4bb37711f45ff8b3a1d5e619f5d4204d1d4fa",
+    "C:\\Users\\kwsta\\Downloads\\project\\2.benign traffic 10gb\\features\\partition_00000_20170703135558\\features_1s.csv": "9cf46849a4e457ac4db1cad24d008021507df4d24c15d17604cd2216f24d38f9",
+    "C:\\Users\\kwsta\\Downloads\\project\\2.benign traffic 10gb\\features\\partition_00000_20170703135558\\features_5s.csv": "1b3c69a6615063d9dc505847349238bb8a8e0e827e56edf41b57e331707f7756",
+    "C:\\Users\\kwsta\\Downloads\\project\\1.5_cic2019_split_sel_dev_test\\development\\features_0.5s.csv": "bf69be1fd45d1dab4c022d88912c202921cc49f6bb89fc25c4aba60e76aa2985",
+    "C:\\Users\\kwsta\\Downloads\\project\\1.5_cic2019_split_sel_dev_test\\development\\features_1s.csv": "90b656945f6c65082071cacb37fa3d9bacc3069faa51be1cf079e42a98c9087b",
+    "C:\\Users\\kwsta\\Downloads\\project\\1.5_cic2019_split_sel_dev_test\\development\\features_5s.csv": "eecfc73b317d7fea4aa8103c68a1334c3fb5b6d126de02ae126ea24fbba62590",
+    "C:\\Users\\kwsta\\Downloads\\project\\2.benign traffic 10gb\\features\\partition_00048_20170703203558\\features_0.5s.csv": "5c0d651fb2964387bbff3cde16f6ee1e124eb134563942cb2158dd33010defec",
+    "C:\\Users\\kwsta\\Downloads\\project\\2.benign traffic 10gb\\features\\partition_00048_20170703203558\\features_1s.csv": "607c46498b91e000b4a8789736e2328afef04920541fb6f32c157cfd0c780147",
+    "C:\\Users\\kwsta\\Downloads\\project\\2.benign traffic 10gb\\features\\partition_00048_20170703203558\\features_5s.csv": "863dd71b28f322497c9d603a7cdfa4fa0948722837ce65391702591b27ceb2b0"
+  },
+  "label_sha256": {
+    "C:\\Users\\kwsta\\Downloads\\project\\1.5_cic2019_split_sel_dev_test\\development\\labels_0.5s.csv": "f64336dbb0993e4052d954cad766a209559c9e78b38fed04c13727be89fde990",
+    "C:\\Users\\kwsta\\Downloads\\project\\1.5_cic2019_split_sel_dev_test\\development\\labels_1s.csv": "cc9106a184c6eb0f71526232c4837fff9fab5ebad78d852ce3b8bd34bb382f7c",
+    "C:\\Users\\kwsta\\Downloads\\project\\1.5_cic2019_split_sel_dev_test\\development\\labels_5s.csv": "f1ab95bc6d6fae0c1f216f2d449c627aa34a106cb3887c73b36d8be1b7e95c6b"
+  },
+  "measurement_policy": "Replay raw captures; only retained measurement structures; both modes together for validation, not benchmark",
+  "fragment_policy": "R4 retains original association but no test context; D/E skip index",
+  "testing": "not used"
+}

@@ -1,0 +1,2 @@
+ks distance that wins is the closest to 0.
+The partition that won was about 0.29

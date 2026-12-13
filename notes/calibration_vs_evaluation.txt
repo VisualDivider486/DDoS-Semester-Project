@@ -1,0 +1,1 @@
+calibration establishes what is normal, while evaluation measures how accurately the detector distinguishes normal traffic from attacks.

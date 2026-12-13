@@ -1,0 +1,12 @@
+/pcaps/
+/csv/
+/2.benign traffic 10gb/partitions*/
+/2.benign traffic 10gb/**/*.pcap
+/2.benign traffic 10gb/**/*.pcapng
+/2.benign traffic 10gb/**/*.cap
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*

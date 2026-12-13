@@ -1,0 +1,52 @@
+{
+  "status": "complete",
+  "candidate": "E",
+  "windows": {
+    "development": {
+      "start": 1543677110,
+      "end": 1543677120,
+      "seconds": 10,
+      "files": [
+        "C:\\Users\\kwsta\\Downloads\\project\\pcaps\\dns_amplification_pcaps\\SAT-01-12-2018_0302.pcap",
+        "C:\\Users\\kwsta\\Downloads\\project\\pcaps\\dns_amplification_pcaps\\SAT-01-12-2018_0303.pcap",
+        "C:\\Users\\kwsta\\Downloads\\project\\pcaps\\dns_amplification_pcaps\\SAT-01-12-2018_0304.pcap",
+        "C:\\Users\\kwsta\\Downloads\\project\\pcaps\\dns_amplification_pcaps\\SAT-01-12-2018_0305.pcap"
+      ]
+    },
+    "benign": {
+      "start": 1499107200,
+      "end": 1499107210,
+      "seconds": 10,
+      "files": [
+        "C:\\Users\\kwsta\\Downloads\\project\\2.benign traffic 10gb\\partitions_reordered\\partition_00048_20170703203558.pcap"
+      ]
+    }
+  },
+  "repeats": 1,
+  "detector_repeats": 30,
+  "sketch_config": {
+    "cms_width": 2048,
+    "cms_depth": 4,
+    "topk": 128,
+    "hll_precision": 12,
+    "seed": 42
+  },
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu_count": 16,
+  "physical_ram_bytes": 33618173952,
+  "reference_sha256": "28886296c242d2c2ab12948a63e2f178cd18546a97c9f0203f021272a4f2c8dc",
+  "code_sha256": {
+    "overhead_benchmark.py": "5a6aad259292fa4cc6ec239541db8581bb35ee3f915693e19cd7e5f6e198f30f",
+    "reduced_detector_common.py": "1b83f79b6b43dc46aab988f50ade914b125d6d19047d20bd6080b93a57cf6bd5",
+    "baseline_full_v2.py": "b8dcbb2d2f8e630e15807c1732e9019ac0d2817b47cc63921c5e107c9d062e6e",
+    "extract_features_dns_sketches.py": "7ae279115065a01099c9fade26004093a3fcab87b98a4768bc4f5fd3e5073c1d"
+  },
+  "testing": "not used",
+  "measurement_scope": "full fragment index restricted to benchmark interval; no outside context; no CSV output",
+  "detector_scope": "full development and benign feature matrices; frozen m; no calibration or matrix preparation",
+  "memory_scope": "sampled process RSS every 20 ms, includes interpreter and libraries; not exact peak",
+  "logical_updates_scope": "one per counter/hist/map/set/CMS/SpaceSaving/HLL update; excludes lookup, hashing internals, prepass and finalization",
+  "full_feature_measurement": "shared identical full extractor; not independent trials",
+  "heap_policy": "original lazy heap unchanged; may grow with packet count"
+}

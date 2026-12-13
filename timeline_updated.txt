@@ -1,0 +1,5 @@
+1.okay making some changes have extracted the 17 features from cic-2019 partition with counters, sketches and histogram with command "python extract_features_dns_sketches.py CIC2019.pcap cic2019 0.5 1 5"
+2 splitting the dataset cic-2017
+3 powershell reording some packets
+4. now i need to make all cic-2017 partition of 500sec in order to do the calibration and draw the baseline.
+5. cic-2019 split in 30% selection , 30% development ,40% testing
