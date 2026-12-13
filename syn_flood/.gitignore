@@ -1,0 +1,6 @@
+pcaps/
+*.pcap
+*.pcapng
+.venv/
+__pycache__/
+.DS_Store
