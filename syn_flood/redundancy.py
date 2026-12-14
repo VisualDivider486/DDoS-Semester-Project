@@ -74,12 +74,13 @@ def select(cal, val, folder, tag, cutoff):
     pd.DataFrame(summary.values()).sort_values("removal_order").to_csv(
         folder / f"redundancy_{tag}.csv", index=False)
     # Select a point on the validation curve before evaluating the test set.
+    eligible = [row for row in curve if row["features_left"] >= 1]
     best = max(curve, key=lambda row: (row["F1"], -row["FPR"], -row["features_left"]))
     for row in curve:
         row["selected"] = row is best
     pd.DataFrame(curve).to_csv(folder / f"elimination_{tag}.csv", index=False)
     plot_results(corr, curve, best, folder, tag)
-    return curve[0], best
+    return curve, best
 
 
 def plot_results(corr, curve, best, folder, tag):
@@ -124,7 +125,8 @@ def run_size(size, frame, folder, cutoff):
           f"validation {len(val)} ({val.label.sum()} attack), test {len(test)} ({test.label.sum()} attack)")
     for name, data in [("calibration", cal), ("validation", val), ("test", test)]:
         data.to_csv(folder / f"{name}_{tag}.csv", index=False)
-    full, best = select(cal, val, folder, tag, cutoff)
+    curve, best = select(cal, val, folder, tag, cutoff)
+    full = curve[0]
     # The original evaluator calibrates on the first 500 seconds. Exclude validation.
     path = folder / f"eval_{tag}.csv"
     pd.concat([cal, test]).to_csv(path, index=False)
@@ -140,6 +142,14 @@ def run_size(size, frame, folder, cutoff):
             print(f"{name:8} {len(features):2} features  m={votes:2}  {result['detector']:10} "
                   f"test F1 {result['F1']:.3f}  FP {result['FP']}  FN {result['FN']}")
     write_csv(folder / f"comparison_{tag}.csv", reports)
+    sweep = []
+    for row in curve:
+        features = tuple(row["features"].split())
+        _, results = evaluate(path, size, 500, row["m"], features)
+        for r in results:
+            sweep.append(dict(n_features=len(features), m=row["m"], selected=row["selected"],
+                              features=row["features"], val_F1=row["F1"], val_FPR=row["FPR"], **r))
+    write_csv(folder / f"sweep_{tag}.csv", sweep)
 
 
 def main():
@@ -149,6 +159,7 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True, help="New results directory")
     parser.add_argument("--corr", type=float, default=0.90, help="Strong-pair reporting threshold")
     parser.add_argument("--reuse-1s", type=Path, help="Existing expanded CSV folder for --sizes 1")
+    parser.add_argument("--switch-atk", "--switch_ATK", action="store_true", help="swap attacks: SYN5mil for validation, SYN_chunk_00000 for test")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--capture-labels", action="store_true", help="Use the original capture intervals")
     mode.add_argument("--packet-labels", type=Path, help="Directory of per-packet label CSV files")

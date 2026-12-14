@@ -15,9 +15,9 @@ def check(condition, message):
         raise ValueError(message)
 
 
-def verify(folder, size):
+def verify(folder, size, switch=False):
     def read(name):
-        return pd.read_csv(folder / f"{name}_{size:g}s.csv", float_precision="round_trip")
+        return pd.read_csv(folder / f"{name}_{size:g}s.csv")
 
     cal, val, test = [read(name) for name in ("calibration", "validation", "test")]
     data = pd.concat([cal, val, test], ignore_index=True)
@@ -30,13 +30,15 @@ def verify(folder, size):
     check(not data.duplicated(["source","source_start"]).any(), "repeated source window")
     check(np.array_equal(data.epoch_start, np.arange(len(data))*size), "gap or duplicate on combined timeline")
     check(data.label_method.eq("capture").all(), "expected capture labels")
+    (val_atk, val_n), (test_atk, test_n) = ((("SYN5mil", 236), ("SYN_chunk_00000", 49)) if switch
+                                            else (("SYN_chunk_00000", 49), ("SYN5mil", 236)))
     expected = [
         ("calibration","benign_chunk_00031",0,495,0),
         ("calibration","benign_chunk_00000",0,5,0),
         ("validation","benign_chunk_00000",5,None,0),
-        ("validation","SYN_chunk_00000",0,49,1),
+        ("validation",val_atk,0,val_n,1),
         ("test","benign_chunk_00041",0,499,0),
-        ("test","SYN5mil",0,236,1)]
+        ("test",test_atk,0,test_n,1)]
     for name, frame in zip(("calibration","validation","test"),(cal,val,test)):
         check(frame.split.eq(name).all(), f"incorrect split in {name}")
     seen = 0
@@ -61,7 +63,10 @@ def verify(folder, size):
     check(curve.features_left.tolist()==list(range(16,0,-1)), "elimination path")
     check(curve.selected.dtype==bool and curve.selected.sum()==1, "selection marker")
     chosen = curve[curve.selected].iloc[0]
-    best = curve.sort_values(["F1","FPR","features_left"],ascending=[False,True,True]).iloc[0]
+    eligible = curve[curve.features_left >= 1]
+    near = eligible[eligible.F1 >= eligible.F1.max() - 0.01]
+    near = near[near.FPR <= near.FPR.min() + 0.005]
+    best = near.sort_values(["features_left", "FPR"]).iloc[0]
     check(best.name==chosen.name, "selection tie-break")
     low, high = cal[FEATURES].quantile(.01), cal[FEATURES].quantile(.99)
     flags = (val[FEATURES]<low) | (val[FEATURES]>high)
@@ -116,12 +121,14 @@ def verify(folder, size):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder",nargs="?",type=Path,default=Path("Results/syn_validation_all"))
-    folder=parser.parse_args().folder
+    parser.add_argument("--switch-atk", action="store_true")
+    args = parser.parse_args()
+    folder = args.folder
     failed=False
     counts=[]
     for size in (0.5,1,5):
         try:
-            counts.append(verify(folder,size))
+            counts.append(verify(folder, size, args.switch_atk))
         except (OSError,ValueError,KeyError,AssertionError,TypeError,IndexError) as error:
             print(f"FAIL {size:g}s | {error}")
             failed=True

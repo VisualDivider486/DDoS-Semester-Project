@@ -30,10 +30,10 @@ from decimal import Decimal
 
 # Filename, victim, maximum duration, capture label, legacy CSV name
 CAPTURES = [
-    ("benign_chunk_00031_20170703181418.pcap", "192.168.10.50", 495, 0, "benign_31_1s.csv"),
-    ("benign_chunk_00000_20170703135558.pcap", "192.168.10.50", None, 0, None),
+    ("benign_chunk_00031_20170703181418.pcap", "192.168.10.50,192.168.10.3", 495, 0, "benign_31_1s.csv"),
+    ("benign_chunk_00000_20170703135558.pcap", "192.168.10.50,192.168.10.3", None, 0, None),
     ("SYN_chunk_00000_20181103153628.pcap", "192.168.50.4", 49, 1, "syn_attack_1s.csv"),
-    ("benign_chunk_00041_20170703193738.pcap", "192.168.10.50", 499, 0, "benign_41_1s.csv"),
+    ("benign_chunk_00041_20170703193738.pcap", "192.168.10.50,192.168.10.3", 499, 0, "benign_41_1s.csv"),
     ("SYN5mil.pcap", "192.168.50.1", 236, 1, "syn_attack5mil_1s.csv"),
 ]
 MASK = 0xffffffff
@@ -161,10 +161,10 @@ def observe(packet, victim, tracker, epoch, t):
     if IP not in packet:
         return
     ip = packet[IP]
-    inbound = ip.dst == victim
+    inbound = ip.dst in victim
     if inbound:
         epoch.sources[ip.src] += 1
-    elif ip.src != victim:
+    elif ip.src not in victim:
         return
     tcp = ip.payload
     if not isinstance(tcp, TCP):
@@ -277,14 +277,19 @@ def prepare(args):
 
     sizes = args.sizes
     combined = {size: [] for size in sizes}
-    for i, (filename, victim, limit, default_label, legacy) in enumerate(CAPTURES):
+    order = [0, 1, 4, 3, 2] if args.switch_atk else range(len(CAPTURES))
+    attack_split = ({2: "test", 4: "validation"} if args.switch_atk
+                    else {2: "validation", 4: "test"})
+    for i in order:
+        filename, victim, limit, default_label, legacy = CAPTURES[i]
         path = args.pcaps / filename
         if args.reuse_1s and legacy:
             print("Reusing", legacy, flush=True)
             data = {1: pd.read_csv(args.reuse_1s / legacy).to_dict("records")}
         else:
             print("Reading", path, "for", victim, flush=True)
-            data = extract(path, victim, sizes, args.packet_labels, i == 1)
+            victims = frozenset(v.strip() for v in victim.split(","))
+            data = extract(path, victims, sizes, args.packet_labels, i == 1)
         for size in sizes:
             count = int(limit / size) if limit else len(data[size])
             if count > len(data[size]) or (i == 1 and count * size < 10):
@@ -300,7 +305,9 @@ def prepare(args):
                 t = row["epoch_start"]
                 if i == 0 or (i == 1 and t < 5):
                     split = "calibration"
-                elif i <= 2:
+                elif i in attack_split:
+                    split = attack_split[i]
+                elif i == 1:
                     split = "validation"
                 else:
                     split = "test"

@@ -1,0 +1,17 @@
+features_left,m,F1,FPR,removed_to_get_here,features,selected
+16,7,1.0,0.0,,syn_count syn_ack_ratio distinct_src src_entropy pkt_rate syn_synack_ratio completed_handshake_rate unanswered_syn_count syn_distinct_src syn_src_entropy syn_distinct_dport syn_size_median syn_iat_median_ms syn_iat_sd_ms incomplete_handshakes retransmitted_syn_rate,False
+15,6,1.0,0.0,syn_distinct_dport,syn_count syn_ack_ratio distinct_src src_entropy pkt_rate syn_synack_ratio completed_handshake_rate unanswered_syn_count syn_distinct_src syn_src_entropy syn_size_median syn_iat_median_ms syn_iat_sd_ms incomplete_handshakes retransmitted_syn_rate,False
+14,5,1.0,0.0,syn_synack_ratio,syn_count syn_ack_ratio distinct_src src_entropy pkt_rate completed_handshake_rate unanswered_syn_count syn_distinct_src syn_src_entropy syn_size_median syn_iat_median_ms syn_iat_sd_ms incomplete_handshakes retransmitted_syn_rate,False
+13,5,1.0,0.0,syn_iat_median_ms,syn_count syn_ack_ratio distinct_src src_entropy pkt_rate completed_handshake_rate unanswered_syn_count syn_distinct_src syn_src_entropy syn_size_median syn_iat_sd_ms incomplete_handshakes retransmitted_syn_rate,False
+12,5,1.0,0.0,syn_distinct_src,syn_count syn_ack_ratio distinct_src src_entropy pkt_rate completed_handshake_rate unanswered_syn_count syn_src_entropy syn_size_median syn_iat_sd_ms incomplete_handshakes retransmitted_syn_rate,False
+11,5,1.0,0.0,syn_size_median,syn_count syn_ack_ratio distinct_src src_entropy pkt_rate completed_handshake_rate unanswered_syn_count syn_src_entropy syn_iat_sd_ms incomplete_handshakes retransmitted_syn_rate,False
+10,4,1.0,0.0,unanswered_syn_count,syn_count syn_ack_ratio distinct_src src_entropy pkt_rate completed_handshake_rate syn_src_entropy syn_iat_sd_ms incomplete_handshakes retransmitted_syn_rate,False
+9,4,1.0,0.0,syn_ack_ratio,syn_count distinct_src src_entropy pkt_rate completed_handshake_rate syn_src_entropy syn_iat_sd_ms incomplete_handshakes retransmitted_syn_rate,False
+8,4,1.0,0.0,syn_iat_sd_ms,syn_count distinct_src src_entropy pkt_rate completed_handshake_rate syn_src_entropy incomplete_handshakes retransmitted_syn_rate,False
+7,3,1.0,0.0,incomplete_handshakes,syn_count distinct_src src_entropy pkt_rate completed_handshake_rate syn_src_entropy retransmitted_syn_rate,False
+6,3,1.0,0.0,distinct_src,syn_count src_entropy pkt_rate completed_handshake_rate syn_src_entropy retransmitted_syn_rate,False
+5,2,1.0,0.0,syn_count,src_entropy pkt_rate completed_handshake_rate syn_src_entropy retransmitted_syn_rate,False
+4,2,1.0,0.0,src_entropy,pkt_rate completed_handshake_rate syn_src_entropy retransmitted_syn_rate,False
+3,1,1.0,0.0,pkt_rate,completed_handshake_rate syn_src_entropy retransmitted_syn_rate,False
+2,1,1.0,0.0,syn_src_entropy,completed_handshake_rate retransmitted_syn_rate,False
+1,1,1.0,0.0,completed_handshake_rate,retransmitted_syn_rate,True
