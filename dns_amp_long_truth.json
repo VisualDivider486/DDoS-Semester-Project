@@ -1,0 +1,199 @@
+{
+ "t0": 1700000000.0,
+ "calibration": [
+  0,
+  500
+ ],
+ "bursts": [
+  {
+   "start": 560,
+   "end": 660,
+   "scale": 0.72,
+   "variants": [
+    [
+     "dnskey_flood",
+     560.0,
+     585.0
+    ],
+    [
+     "rrsig_flood",
+     585.0,
+     610.0
+    ],
+    [
+     "txt_flood",
+     610.0,
+     635.0
+    ],
+    [
+     "any_dnssec",
+     635.0,
+     660.0
+    ]
+   ],
+   "low_slow": [
+    555,
+    665
+   ]
+  },
+  {
+   "start": 740,
+   "end": 840,
+   "scale": 1.0,
+   "variants": [
+    [
+     "any_dnssec",
+     740.0,
+     765.0
+    ],
+    [
+     "txt_flood",
+     765.0,
+     790.0
+    ],
+    [
+     "dnskey_flood",
+     790.0,
+     815.0
+    ],
+    [
+     "rrsig_flood",
+     815.0,
+     840.0
+    ]
+   ],
+   "low_slow": [
+    735,
+    845
+   ]
+  },
+  {
+   "start": 910,
+   "end": 1010,
+   "scale": 0.72,
+   "variants": [
+    [
+     "rrsig_flood",
+     910.0,
+     935.0
+    ],
+    [
+     "dnskey_flood",
+     935.0,
+     960.0
+    ],
+    [
+     "any_dnssec",
+     960.0,
+     985.0
+    ],
+    [
+     "txt_flood",
+     985.0,
+     1010.0
+    ]
+   ],
+   "low_slow": [
+    905,
+    1015
+   ]
+  },
+  {
+   "start": 1085,
+   "end": 1185,
+   "scale": 0.92,
+   "variants": [
+    [
+     "txt_flood",
+     1085.0,
+     1110.0
+    ],
+    [
+     "dnskey_flood",
+     1110.0,
+     1135.0
+    ],
+    [
+     "any_dnssec",
+     1135.0,
+     1160.0
+    ],
+    [
+     "rrsig_flood",
+     1160.0,
+     1185.0
+    ]
+   ],
+   "low_slow": [
+    1080,
+    1190
+   ]
+  },
+  {
+   "start": 1250,
+   "end": 1350,
+   "scale": 1.12,
+   "variants": [
+    [
+     "txt_flood",
+     1250.0,
+     1275.0
+    ],
+    [
+     "dnskey_flood",
+     1275.0,
+     1300.0
+    ],
+    [
+     "rrsig_flood",
+     1300.0,
+     1325.0
+    ],
+    [
+     "any_dnssec",
+     1325.0,
+     1350.0
+    ]
+   ],
+   "low_slow": [
+    1245,
+    1355
+   ]
+  },
+  {
+   "start": 1430,
+   "end": 1530,
+   "scale": 1.14,
+   "variants": [
+    [
+     "any_dnssec",
+     1430.0,
+     1455.0
+    ],
+    [
+     "txt_flood",
+     1455.0,
+     1480.0
+    ],
+    [
+     "rrsig_flood",
+     1480.0,
+     1505.0
+    ],
+    [
+     "dnskey_flood",
+     1505.0,
+     1530.0
+    ]
+   ],
+   "low_slow": [
+    1425,
+    1535
+   ]
+  }
+ ],
+ "packets": 278942,
+ "files": [
+  "dns_amp_long.pcap"
+ ]
+}

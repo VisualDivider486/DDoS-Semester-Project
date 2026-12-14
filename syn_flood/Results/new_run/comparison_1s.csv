@@ -1,0 +1,7 @@
+feature_set,n_features,m,features,epoch,detector,calib_epochs,test_epochs,test_attack,TP,FP,TN,FN,precision,recall,F1,FPR,FNR
+full,16,4,syn_count syn_ack_ratio distinct_src src_entropy pkt_rate syn_synack_ratio completed_handshake_rate unanswered_syn_count syn_distinct_src syn_src_entropy syn_distinct_dport syn_size_median syn_iat_median_ms syn_iat_sd_ms incomplete_handshakes retransmitted_syn_rate,1.0,percentile,500,735,236,236,2,497,0,0.9915966386554622,1.0,0.9957805907172996,0.004008016032064128,0.0
+full,16,4,syn_count syn_ack_ratio distinct_src src_entropy pkt_rate syn_synack_ratio completed_handshake_rate unanswered_syn_count syn_distinct_src syn_src_entropy syn_distinct_dport syn_size_median syn_iat_median_ms syn_iat_sd_ms incomplete_handshakes retransmitted_syn_rate,1.0,ewma,500,735,236,236,40,459,0,0.855072463768116,1.0,0.921875,0.08016032064128256,0.0
+full,16,4,syn_count syn_ack_ratio distinct_src src_entropy pkt_rate syn_synack_ratio completed_handshake_rate unanswered_syn_count syn_distinct_src syn_src_entropy syn_distinct_dport syn_size_median syn_iat_median_ms syn_iat_sd_ms incomplete_handshakes retransmitted_syn_rate,1.0,cusum,500,735,236,236,75,424,0,0.7588424437299035,1.0,0.8628884826325411,0.15030060120240482,0.0
+selected,1,1,syn_count,1.0,percentile,500,735,236,236,0,499,0,1.0,1.0,1.0,0.0,0.0
+selected,1,1,syn_count,1.0,ewma,500,735,236,236,38,461,0,0.8613138686131386,1.0,0.9254901960784314,0.07615230460921844,0.0
+selected,1,1,syn_count,1.0,cusum,500,735,236,236,28,471,0,0.8939393939393939,1.0,0.944,0.056112224448897796,0.0

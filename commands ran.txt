@@ -1,0 +1,3 @@
+python generate_dns_amp_long.py --seed 1 --out dns_amp_long
+python extract_features.py dns_amp_long.pcap features 0.5 1 5
+python label_epochs.py dns_amp_long_labels.csv features 0.5 1 5
