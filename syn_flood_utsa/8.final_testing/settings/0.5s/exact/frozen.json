@@ -1,0 +1,44 @@
+{
+  "full": {
+    "candidate": "full",
+    "features": [
+      "syn_count",
+      "syn_ack_ratio",
+      "distinct_src",
+      "src_entropy",
+      "pkt_rate",
+      "syn_synack_ratio",
+      "completed_handshake_rate",
+      "unanswered_syn_count",
+      "syn_distinct_src",
+      "syn_src_entropy",
+      "syn_distinct_dport",
+      "syn_size_median",
+      "syn_iat_median_ms",
+      "syn_iat_sd_ms",
+      "incomplete_handshakes",
+      "retransmitted_syn_rate"
+    ],
+    "m": {
+      "percentile": 2,
+      "ewma": 3,
+      "cusum": 6
+    }
+  },
+  "feature_reduced": {
+    "candidate": "E",
+    "features": [
+      "syn_count",
+      "pkt_rate",
+      "completed_handshake_rate",
+      "unanswered_syn_count",
+      "incomplete_handshakes",
+      "retransmitted_syn_rate"
+    ],
+    "m": {
+      "percentile": 1,
+      "ewma": 1,
+      "cusum": 1
+    }
+  }
+}
