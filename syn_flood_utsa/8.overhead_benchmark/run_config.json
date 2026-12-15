@@ -1,0 +1,36 @@
+{
+  "status": "complete",
+  "candidate": "E",
+  "reference": "f0604fb03c7dc5cfff33286bc9f2a8feb4f3444e",
+  "python": "3.9.6 (default, Dec  2 2025, 07:27:58) \n[Clang 17.0.0 (clang-1700.6.3.2)]",
+  "platform": "macOS-15.7.4-arm64-arm-64bit",
+  "versions": {
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "matplotlib": "3.9.4",
+    "scapy": "2.8.0",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.13.1"
+  },
+  "detector_repeats": 30,
+  "measurement_repeats": 3,
+  "scope": "development",
+  "sizes": [
+    0.5,
+    1,
+    5
+  ],
+  "scores": "Archived results independently rescored from the saved test tables",
+  "replay": "All saved prediction tables and 54 test rows excluding timing matched a fresh packet replay",
+  "capture_sha256": {
+    "syn50_1.classic": "1a97fb0fca6e9bc70d00a517d61c544af4c3839503c1b3e32aa57d1ee9482e8d",
+    "syn50_2.classic": "829edb7ec4f4983cd1a436da99b8d17a91f8bea279a0803c7f740adf11196bcf",
+    "client_normal_3_210111.classic": "8ac25b81ee13c716e2417546a5946f29ced6fd464970cc7fa4dd4c12115de132",
+    "syn75_1.classic": "79cfbdfeb9e7ae6ab644700b59741c25b7140303f89abf4743136ff9c6611304",
+    "syn10_1.classic": "211d4fe63265eab788da283255b6b2875f073046237e89c0f76fd79b1d770b87",
+    "syn25_1.classic": "7f94c125660fe8d86e1f6887c7783cc199292b1c8a04e4ea849613b6324d92d4",
+    "syn75_2.classic": "a1168cba7da38c55a41ea17973578792c66aeef5f33f37d5a50f6321df8763bf",
+    "syn10_2.classic": "308ecec3014b0f6e6fb6d4009e73441984d59425f5954e8965ec9eb7414fd532",
+    "syn25_2.classic": "185988fe4501962da8b4c26a16429c1b45f921e63ce80ed30dc9a46824a0204d"
+  }
+}

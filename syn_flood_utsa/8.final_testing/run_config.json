@@ -1,0 +1,166 @@
+{
+  "status": "complete",
+  "protocol": "DNS f0604fb",
+  "groups": {
+    "ratios": [
+      "syn_ack_ratio",
+      "syn_synack_ratio"
+    ],
+    "entropy": [
+      "src_entropy",
+      "syn_src_entropy"
+    ],
+    "cardinality": [
+      "distinct_src",
+      "syn_distinct_src"
+    ],
+    "timing": [
+      "syn_iat_median_ms",
+      "syn_iat_sd_ms"
+    ],
+    "size_ports": [
+      "syn_size_median",
+      "syn_distinct_dport"
+    ],
+    "volume": [
+      "syn_count",
+      "pkt_rate"
+    ],
+    "state": [
+      "completed_handshake_rate",
+      "unanswered_syn_count",
+      "incomplete_handshakes",
+      "retransmitted_syn_rate"
+    ]
+  },
+  "paths": {
+    "A": [
+      "syn_count",
+      "distinct_src",
+      "src_entropy",
+      "pkt_rate",
+      "completed_handshake_rate",
+      "unanswered_syn_count",
+      "syn_distinct_src",
+      "syn_src_entropy",
+      "syn_distinct_dport",
+      "syn_size_median",
+      "syn_iat_median_ms",
+      "syn_iat_sd_ms",
+      "incomplete_handshakes",
+      "retransmitted_syn_rate"
+    ],
+    "B": [
+      "syn_count",
+      "distinct_src",
+      "pkt_rate",
+      "completed_handshake_rate",
+      "unanswered_syn_count",
+      "syn_distinct_src",
+      "syn_distinct_dport",
+      "syn_size_median",
+      "syn_iat_median_ms",
+      "syn_iat_sd_ms",
+      "incomplete_handshakes",
+      "retransmitted_syn_rate"
+    ],
+    "C": [
+      "syn_count",
+      "pkt_rate",
+      "completed_handshake_rate",
+      "unanswered_syn_count",
+      "syn_distinct_dport",
+      "syn_size_median",
+      "syn_iat_median_ms",
+      "syn_iat_sd_ms",
+      "incomplete_handshakes",
+      "retransmitted_syn_rate"
+    ],
+    "D": [
+      "syn_count",
+      "pkt_rate",
+      "completed_handshake_rate",
+      "unanswered_syn_count",
+      "syn_distinct_dport",
+      "syn_size_median",
+      "incomplete_handshakes",
+      "retransmitted_syn_rate"
+    ],
+    "E": [
+      "syn_count",
+      "pkt_rate",
+      "completed_handshake_rate",
+      "unanswered_syn_count",
+      "incomplete_handshakes",
+      "retransmitted_syn_rate"
+    ],
+    "R1": [
+      "syn_count",
+      "syn_ack_ratio",
+      "distinct_src",
+      "pkt_rate",
+      "syn_synack_ratio",
+      "completed_handshake_rate",
+      "unanswered_syn_count",
+      "syn_distinct_src",
+      "syn_distinct_dport",
+      "syn_size_median",
+      "syn_iat_median_ms",
+      "syn_iat_sd_ms",
+      "incomplete_handshakes",
+      "retransmitted_syn_rate"
+    ],
+    "R2": [
+      "syn_count",
+      "syn_ack_ratio",
+      "pkt_rate",
+      "syn_synack_ratio",
+      "completed_handshake_rate",
+      "unanswered_syn_count",
+      "syn_distinct_dport",
+      "syn_size_median",
+      "syn_iat_median_ms",
+      "syn_iat_sd_ms",
+      "incomplete_handshakes",
+      "retransmitted_syn_rate"
+    ],
+    "R3": [
+      "syn_count",
+      "syn_ack_ratio",
+      "pkt_rate",
+      "syn_synack_ratio",
+      "completed_handshake_rate",
+      "unanswered_syn_count",
+      "syn_distinct_dport",
+      "syn_size_median",
+      "incomplete_handshakes",
+      "retransmitted_syn_rate"
+    ],
+    "R4": [
+      "syn_count",
+      "syn_ack_ratio",
+      "pkt_rate",
+      "syn_synack_ratio",
+      "completed_handshake_rate",
+      "unanswered_syn_count",
+      "incomplete_handshakes",
+      "retransmitted_syn_rate"
+    ]
+  },
+  "labels": {
+    "Experiment_B": [
+      "inferred_source"
+    ]
+  },
+  "reference_split_sha256": {
+    "calibration_0.5s.csv": "d3028ea66b5e03f989217ad5b98f317c0dcd560ac99de0d1768b78f202a4df6f",
+    "validation_0.5s.csv": "01311f49e798bda82dde5534231d4daf9d2091d7295804ec0ca1dca1f823e2a8",
+    "test_0.5s.csv": "ee1a6e12b4dddf993b25619415e5cc6f0dc0ad876667656a39c099efc2e6671e",
+    "calibration_1s.csv": "e227415402470f52e22250bec28d2ebec49b9ac0364b3dcb3beb84951e177208",
+    "validation_1s.csv": "15c5aba6fd3f7820c38b18185673929421e30ae0277bbfe75cb7a7ab7372b647",
+    "test_1s.csv": "788c0c7e78e16800d0a5ca44ca2b8aaffd51d538f10ecedf7d01f6fb9de09ee0",
+    "calibration_5s.csv": "94f98e1bd506e523323b4c745bb6c93c1bea525b59fc001a1fd0c2cd41c3e902",
+    "validation_5s.csv": "80c665ae124bcddc65efa4ff9e17d37fe07e5d6d060c47d96686ea8e451bdc3a",
+    "test_5s.csv": "dd6ffa70e423a8fa268238dfd5c25ca2735597d16d1e33478f568f310a6748b5"
+  }
+}

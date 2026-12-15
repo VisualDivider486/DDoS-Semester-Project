@@ -1,0 +1,10 @@
+runs/
+pcaps/
+*.pcap
+*.pcapng
+*.classic
+*.zip
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
